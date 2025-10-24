@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ICU 또래상담 가이드북 2.0</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#4f46e5" />
+  <link rel="icon" type="image/jpeg" href="KakaoTalk_20251023_191520573.jpg" />
+  <style>
+    body { font-family: 'Noto Sans KR', sans-serif; background-color: #e0f2fe; }
+    .tab-button.active { color: #4f46e5; }
+    .tab-button.active svg { color: #4f46e5; }
+    .content-page { display: none; }
+    .content-page.active { display: block; }
+    #home.content-page.active { background-color: #e0f2fe; background-image: url('KakaoTalk_20251023_191520573.jpg'); background-size: contain; background-position: center; background-repeat: no-repeat; min-height: 50vh; margin: -1.5rem; }
+    .modal { position: fixed; inset: 0; background: rgba(17,24,39,.55); display: none; align-items: center; justify-content: center; z-index: 50; }
+    .modal.open { display: flex; }
+    .modal-card { width: 95vw; height: 92vh; background: #fff; border-radius: 1rem; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.25); }
+    .modal-header { display: flex; align-items: center; justify-content: space-between; padding: .75rem 1rem; background: #eef2ff; border-bottom: 1px solid #c7d2fe; }
+    .modal-body { height: calc(92vh - 52px); }
+    iframe { width: 100%; height: 100%; border: 0; }
+    .avatar { width: 68px; height: 68px; border-radius: 9999px; background: linear-gradient(135deg,#e0f2fe,#bae6fd); display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 18px rgba(2,132,199,.25); transition: transform .08s ease; }
+    .avatar:active { transform: translateY(1px) scale(0.98); }
+    .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 1rem; box-shadow: 0 8px 24px rgba(0,0,0,.06); }
+  </style>
+</head>
+
+<body class="bg-sky-100">
+  <div class="max-w-md mx-auto bg-white min-h-screen shadow-lg relative">
+    <header class="p-4 border-b bg-white sticky top-0 z-20">
+      <h1 class="text-xl font-bold text-indigo-700 text-center">ICU 또래상담 가이드북 2.0</h1>
+      <p class="text-center text-xs text-gray-500">오프라인 실행 지원 (PWA)</p>
+    </header>
+
+    <main class="p-6 pb-28 leading-relaxed space-y-6">
+      <!-- 홈 -->
+      <section id="home" class="content-page active"></section>
+
+      <!-- 모범 상담 사례 (PDF 연결 탭) -->
+      <section id="pdflink" class="content-page space-y-5">
+        <div class="card p-5">
+          <h2 class="text-xl font-bold text-indigo-700 text-center">💬 모범 상담 사례</h2>
+          <p class="text-sm text-gray-600 text-center mt-1">하늘색 프로필을 누르면 <strong>원본 PDF</strong>의 해당 페이지가 모달로 뜹니다.</p>
+          <p class="text-xs text-gray-500 text-center">매핑: 8→9, 10→11, 12→13, 14→15, 16→17, 18→19</p>
+
+          <div class="mt-4 grid grid-cols-3 gap-5 place-items-center">
+            <div class="flex flex-col items-center space-y-1">
+              <button class="avatar" data-open-page="9" title="연애"></button>
+              <span class="text-xs text-gray-700 font-medium">연애</span>
+            </div>
+            <div class="flex flex-col items-center space-y-1">
+              <button class="avatar" data-open-page="11" title="삶"></button>
+              <span class="text-xs text-gray-700 font-medium">삶</span>
+            </div>
+            <div class="flex flex-col items-center space-y-1">
+              <button class="avatar" data-open-page="13" title="중독"></button>
+              <span class="text-xs text-gray-700 font-medium">중독</span>
+            </div>
+            <div class="flex flex-col items-center space-y-1">
+              <button class="avatar" data-open-page="15" title="교우관계"></button>
+              <span class="text-xs text-gray-700 font-medium">교우관계</span>
+            </div>
+            <div class="flex flex-col items-center space-y-1">
+              <button class="avatar" data-open-page="17" title="부모님과의 관계"></button>
+              <span class="text-xs text-gray-700 font-medium">부모님과의 관계</span>
+            </div>
+            <div class="flex flex-col items-center space-y-1">
+              <button class="avatar" data-open-page="19" title="부모님과의 관계"></button>
+              <span class="text-xs text-gray-700 font-medium">부모님과의 관계</span>
+            </div>
+          </div>
+
+          <div class="mt-5 text-center">
+            <a href="만약에 프로젝트 (1).pdf" target="_blank" class="inline-block bg-indigo-600 text-white px-4 py-2 rounded shadow hover:bg-indigo-700">PDF 전체 열기</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 하단 탭 -->
+    <footer class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-white border-t border-gray-200 shadow-inner z-10">
+      <nav id="tabs" class="flex justify-around">
+        <button data-tab="home" class="tab-button active flex flex-col items-center justify-center p-3 text-gray-500">
+          <svg class="w-6 h-6 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l9-9 9 9M4 10v10h5v-6h6v6h5V10"></path></svg>
+          <span class="text-xs font-medium">홈</span>
+        </button>
+        <button data-tab="pdflink" class="tab-button flex flex-col items-center justify-center p-3 text-gray-500">
+          <svg class="w-6 h-6 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v8m-4-4h8m8 0a10 10 0 11-20 0 10 10 0 0120 0z"></path></svg>
+          <span class="text-xs font-medium">모범 상담 사례</span>
+        </button>
+      </nav>
+    </footer>
+  </div>
+
+  <!-- PDF Modal -->
+  <div id="pdfModal" class="modal" role="dialog" aria-modal="true" aria-label="PDF 페이지 보기">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="text-sm font-medium text-indigo-900" id="modalTitle">PDF 페이지</div>
+        <button id="closeModal" class="px-3 py-1 text-xs bg-indigo-600 text-white rounded hover:bg-indigo-700">닫기</button>
+      </div>
+      <div class="modal-body">
+        <iframe id="pdfFrame" src="" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const tabs = document.querySelectorAll('.tab-button');
+      const pages = document.querySelectorAll('.content-page');
+      tabs.forEach(btn => {
+        btn.addEventListener('click', () => {
+          tabs.forEach(b => b.classList.remove('active'));
+          pages.forEach(p => p.classList.remove('active'));
+          btn.classList.add('active');
+          document.getElementById(btn.dataset.tab).classList.add('active');
+          window.scrollTo(0, 0);
+        });
+      });
+
+      // PDF modal logic
+      const modal = document.getElementById('pdfModal');
+      const frame = document.getElementById('pdfFrame');
+      const title = document.getElementById('modalTitle');
+      const closeBtn = document.getElementById('closeModal');
+
+      document.querySelectorAll('[data-open-page]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const page = btn.getAttribute('data-open-page');
+          title.textContent = `PDF 페이지 ${page}`;
+          frame.src = encodeURI('만약에 프로젝트 (1).pdf') + '#page=' + page + '&zoom=page-fit';
+          modal.classList.add('open');
+        });
+      });
+
+      const close = () => { modal.classList.remove('open'); frame.src=''; };
+      closeBtn.addEventListener('click', close);
+      modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
+
+      if ('serviceWorker' in navigator) navigator.serviceWorker.register('service-worker.js');
+    });
+  </script>
+</body>
+</html>
